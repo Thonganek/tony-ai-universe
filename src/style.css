@@ -1120,3 +1120,44 @@ h1 {
 .end canvas {
   opacity: 0.45;
 }
+
+/* Netlify's free plan pins a "Powered by Netlify" badge (about 171x38, 18px from the
+   bottom-right corner) above the page. main.tsx adds .nl-badge to <html> while it is
+   there; --nl is the height and --nlw the width these rules keep clear. */
+:root {
+  --nl: 0px;
+  --nlw: 0px;
+}
+:root.nl-badge {
+  --nl: 60px;
+  --nlw: 196px;
+}
+.deck {
+  padding-right: calc(4vw + var(--nlw));
+}
+.chapters {
+  bottom: calc(4.7vh + var(--nl));
+}
+article {
+  max-height: calc(77% - var(--nl));
+}
+@media (max-width: 720px) and (orientation: portrait) {
+  .deck {
+    padding-right: 4vw;
+    padding-bottom: calc(2.5vh + var(--nl));
+  }
+  .filmtext {
+    bottom: calc(12% + var(--nl));
+  }
+  .chapters {
+    bottom: calc(4% + var(--nl));
+  }
+  article {
+    max-height: calc(45% - var(--nl));
+  }
+}
+@media (max-height: 560px) {
+  .chapters {
+    bottom: calc(2% + var(--nl));
+  }
+}

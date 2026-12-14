@@ -717,4 +717,13 @@ function App() {
     </main>
   );
 }
+// Netlify's free plan pins a "Powered by Netlify" badge to the bottom-right corner.
+// Flag it on <html> so style.css can keep the controls out from under it.
+const badge = () =>
+  document.documentElement.classList.toggle(
+    "nl-badge",
+    !!document.getElementById("nl-badge-frame"),
+  );
+new MutationObserver(badge).observe(document.body, { childList: true });
+badge();
 createRoot(document.getElementById("root")!).render(<App />);
